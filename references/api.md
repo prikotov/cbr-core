@@ -1,5 +1,12 @@
 # Справка: сайт и API Банка России (проверено 2026-11-24)
 
+## Доступ: открытый
+
+Все сервисы ниже — без ключей, регистрации и оплаты (проверено живыми вызовами
+2026-11-25: REST publications, SOAP POST GetCursOnDate, XML_daily.asp, поиск и
+suggest). Документированных лимитов/SLA нет: темп и robots — на нашей стороне.
+Кодировки: XML_daily.asp — windows-1251, SOAP/REST — utf-8.
+
 ## Карта сайта и поиск
 
 - `https://cbr.ru/sitemap.xml` — 404; в robots.txt директивы `Sitemap:` нет.
