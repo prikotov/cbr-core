@@ -243,6 +243,7 @@ def main():
     ap.add_argument('--db', default=C.DB_DEFAULT)
     ap.add_argument('--crawl', action='store_true')
     ap.add_argument('--max-pages', type=int, default=80)
+    ap.add_argument('--seeds', help='разделы-сиды краулинга через запятую (вместо стандартных)')
     ap.add_argument('--scan-dir')
     ap.add_argument('--seed', default=os.path.join(ROOT, 'data', 'seed-series.json'))
     args = ap.parse_args()
@@ -252,7 +253,8 @@ def main():
     import_seed(con, args.seed)
     import_api(con)
     if args.crawl:
-        crawl(con, args.max_pages)
+        seeds = [s.strip() for s in args.seeds.split(',')] if args.seeds else None
+        crawl(con, args.max_pages, seeds)
     if args.scan_dir:
         scan_dir(con, args.scan_dir)
     con.execute('INSERT OR REPLACE INTO meta VALUES(?,?)', ('last_update', C.now()))
