@@ -1,5 +1,5 @@
-# Cache & downloads
-data/cbr_map.sqlite
+# Версионируемый общий снимок карты: data/cbr_map.sqlite коммитим.
+# Локальные загрузки выпусков не коммитим.
 data/downloads/
 data/robots.txt
 

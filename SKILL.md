@@ -4,15 +4,15 @@ description: "Банк России (cbr.ru): SQLite-карта сайта ка�
 license: MIT
 package: https://github.com/prikotov/cbr-core
 version: 0.1.0
-updated: 2026-11-29 10:53 UTC
-hash: 0e9d828d16ddb99c0e455385e03c41a680d5a81f2305496e14a9c599a6002dff
+updated: 2026-11-29 11:14 UTC
+hash: 384876a62a4e933383c3849bd7ec0b10e4020b77e714d436e15b79621a31ce45
 ---
 
 # CBR Core
 
 Навык получает открытые материалы и статистические ряды Банка России: страницы и файлы
 сайта, выпуски «Обзора рисков финансовых рынков» (ОРФР), данные REST-API. Общий кэш —
-SQLite-карта `data/cbr_map.sqlite`; она создаётся и обновляется `map.php`.
+SQLite-карта `data/cbr_map.sqlite`; её общий снимок поставляется с репозиторием и обновляется `map.php`.
 
 Скрипты — примитивы доступа и чтения: карта, поиск, выпуски, xlsx, REST. Решение, какой
 источник нужен для исследования и что означают цифры, остаётся за агентом.
@@ -32,8 +32,8 @@ SQLite-карта `data/cbr_map.sqlite`; она создаётся и обнов
 `<skill-dir>` — каталог этого SKILL.md, подставь его в команду.
 
 Каждый скрипт печатает JSON в stdout, прогресс и ошибки — в stderr, возвращает код 0/1.
-По умолчанию карта — `data/cbr_map.sqlite` в каталоге навыка; `--db PATH` позволяет работать
-с копией. Скачанные выпуски — `data/downloads/`.
+По умолчанию карта — `data/cbr_map.sqlite` в каталоге навыка; она уже включена в репозиторий,
+поэтому после установки качать сайт заново не нужно. `--db PATH` позволяет работать с копией. Скачанные выпуски — `data/downloads/`.
 
 **Шаг 1: создать или обновить карту**
 
@@ -160,7 +160,7 @@ php <skill-dir>/scripts/dataservice.php dataex --pub 14 --y1 2025 --y2 2026 --i-
 
 ## Результат
 
-- `data/cbr_map.sqlite` — обновляемый кэш: `sitemap_pages`, `materials`, `orfr_releases`,
+- `data/cbr_map.sqlite` — поставляемый общий снимок и обновляемый кэш: `sitemap_pages`, `materials`, `orfr_releases`,
   `orfr_sheets`, `series`, `series_locations`, `api_endpoints`, журналы запросов.
 - `data/downloads/` — скачанные xlsx/pdf; `--out` — полный JSON или CSV в указанном файле.
 - stdout каждого скрипта — JSON с `ok`; ошибка — `ok: false`, `error`, код выхода 1.

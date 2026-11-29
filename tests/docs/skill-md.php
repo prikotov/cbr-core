@@ -50,6 +50,9 @@ foreach ($docs as $doc) {
         check(preg_match('~(/home/|/Users/|/var/www/)~', (string)file_get_contents($root . '/' . $doc)) === 0, "skill-md: личных путей нет в {$doc}");
     }
 }
+check(is_file($root . '/data/cbr_map.sqlite'), 'skill-md: общий снимок data/cbr_map.sqlite включён');
+$gitignore = (string)file_get_contents($root . '/.gitignore');
+check(!in_array('data/cbr_map.sqlite', array_map('trim', explode("\n", $gitignore)), true), 'skill-md: карта не закрыта .gitignore');
 $chlog = (string)file_get_contents($root . '/CHANGELOG.md');
 check(preg_match('~^## (\d+\.\d+\.\d+) — (\d{4}-\d{2}-\d{2} \d{2}:\d{2} UTC)\n\nhash: ([0-9a-f]{64})\n~m', $chlog, $top) === 1, 'skill-md: верхняя запись CHANGELOG');
 preg_match_all('~^## (\d+\.\d+\.\d+) — (\d{4}-\d{2}-\d{2} \d{2}:\d{2} UTC)$~m', $chlog, $entries, PREG_SET_ORDER);
