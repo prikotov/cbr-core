@@ -3,10 +3,6 @@ data/cbr_map.sqlite
 data/downloads/
 data/robots.txt
 
-# Python
-__pycache__/
-*.pyc
-
 # IDE
 .vscode/
 .idea/
